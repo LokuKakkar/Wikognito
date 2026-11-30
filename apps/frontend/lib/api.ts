@@ -20,6 +20,10 @@ import type {
   UserStatsResponse,
   ValidatePuzzlesResponse,
   AdminDossierDetail,
+  AnalyticsGameplay,
+  AnalyticsOverview,
+  AnalyticsPuzzles,
+  AnalyticsUsers,
   AdminDossierListResponse,
   CorpusProcessResponse,
   CreateDossierRequest,
@@ -375,4 +379,22 @@ export function deleteAccount(confirm: "DELETE", password?: string): Promise<{ o
     method: "DELETE",
     body: JSON.stringify({ confirm, password }),
   });
+}
+
+export interface AnalyticsViewMap {
+  overview: AnalyticsOverview;
+  gameplay: AnalyticsGameplay;
+  users: AnalyticsUsers;
+  puzzles: AnalyticsPuzzles;
+}
+
+export async function fetchAdminAnalytics<V extends keyof AnalyticsViewMap>(
+  view: V,
+  options: { days: number; includeDemo: boolean },
+): Promise<AnalyticsViewMap[V]> {
+  const query = new URLSearchParams({
+    days: String(options.days),
+    includeDemo: String(options.includeDemo),
+  });
+  return apiFetch<AnalyticsViewMap[V]>(`/api/admin/analytics/${view}?${query.toString()}`);
 }

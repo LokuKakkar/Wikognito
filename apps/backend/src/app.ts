@@ -70,6 +70,9 @@ import { timingSafeEqualSecret } from "./modules/security/secrets.js";
 import { DossierRepository } from "./modules/dossiers/dossier.repository.js";
 import { DossierService } from "./modules/dossiers/dossier.service.js";
 import { ensureCrowdForToday } from "./modules/crowd/seed-crowd-play.js";
+import { AnalyticsRepository } from "./modules/analytics/analytics.repository.js";
+import { AnalyticsService } from "./modules/analytics/analytics.service.js";
+import { AnalyticsQuerySchema } from "./modules/analytics/analytics.schema.js";
 
 export interface AppDeps {
   config: AppConfig;
@@ -204,6 +207,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     wikipediaProvider,
     config.PUZZLE_GENERATOR_VERSION,
   );
+  const analyticsService = new AnalyticsService(new AnalyticsRepository(prisma));
   const dossierService = new DossierService(
     new DossierRepository(prisma),
     puzzleRepo,
@@ -918,6 +922,24 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
       return mapError(error, reply);
     }
   });
+
+  for (const view of ["overview", "gameplay", "users", "puzzles"] as const) {
+    app.get(`/api/admin/analytics/${view}`, async (request, reply) => {
+      try {
+        const sessionId = await ensureSessionId(request, reply);
+        requireAdmin(await identitySessions.findWithUser(sessionId));
+        const parsed = AnalyticsQuerySchema.safeParse(request.query);
+        if (!parsed.success) {
+          return reply.status(400).send({
+            error: { code: "INVALID_REQUEST", message: "Invalid analytics query." },
+          });
+        }
+        return await analyticsService[view](parsed.data);
+      } catch (error) {
+        return mapError(error, reply);
+      }
+    });
+  }
 
   app.post("/api/admin/corpus", async (request, reply) => {
     try {

@@ -2534,3 +2534,39 @@ describe("phase 9 dossiers, corpus, and daily publish", () => {
     }
   });
 });
+
+describe("admin analytics API", () => {
+  it("rejects anonymous and non-admin callers and serves admins", async () => {
+    const anonymous = await app.inject({ method: "GET", url: "/api/admin/analytics/overview" });
+    expect(anonymous.statusCode).toBe(401);
+
+    const player = await newSessionCookie();
+    expect((await login(player, "user")).statusCode).toBe(302);
+    const forbidden = await app.inject({
+      method: "GET",
+      url: "/api/admin/analytics/overview",
+      cookies: cookies(player),
+    });
+    expect(forbidden.statusCode).toBe(403);
+
+    const admin = await newSessionCookie();
+    expect((await login(admin, "admin")).statusCode).toBe(302);
+    for (const view of ["overview", "gameplay", "users", "puzzles"]) {
+      const res = await app.inject({
+        method: "GET",
+        url: `/api/admin/analytics/${view}?days=7`,
+        cookies: cookies(admin),
+      });
+      expect(res.statusCode).toBe(200);
+      expect(res.json().range.days).toBe(7);
+      expect(res.json().includeDemo).toBe(false);
+    }
+
+    const invalid = await app.inject({
+      method: "GET",
+      url: "/api/admin/analytics/overview?days=365",
+      cookies: cookies(admin),
+    });
+    expect(invalid.statusCode).toBe(400);
+  });
+});
