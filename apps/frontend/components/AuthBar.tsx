@@ -175,6 +175,7 @@ export function AuthBar() {
       >
         {links}
         {user?.role === "ADMIN" ? <Link href="/admin/articles">Admin</Link> : null}
+        {user?.role === "ADMIN" ? <Link href="/admin/analytics">Analytics</Link> : null}
         {user ? (
           <button
             type="button"
