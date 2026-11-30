@@ -44,8 +44,10 @@ CMD ["pnpm", "--filter", "@redactle/backend", "start"]
 FROM source AS frontend
 # Inlined into the client bundle and the CSP at build time; changing it needs a rebuild.
 ARG NEXT_PUBLIC_API_BASE_URL
+ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_ILLUSTRATIONS_PACK=none
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
+    NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_ILLUSTRATIONS_PACK=$NEXT_PUBLIC_ILLUSTRATIONS_PACK \
     NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter @redactle/frontend... build
