@@ -55,6 +55,13 @@
 		}
 	}
 
+	# Keep API responses out of search indexes.
+	header /api/* X-Robots-Tag "noindex, nofollow"
+
+	# Hashed build assets never change.
+	@nextstatic path /_next/static/*
+	header @nextstatic Cache-Control "public, max-age=31536000, immutable"
+
 	@backend path /api/* /health /health/ready
 	handle @backend {
 		reverse_proxy backend:4000
