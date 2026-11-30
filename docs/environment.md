@@ -8,7 +8,8 @@ The catalog lives in [`.env.example`](../.env.example). Copy it to `.env`. Never
 |------|--------|---------|
 | `DATABASE_URL` | yes | PostgreSQL |
 | `REDIS_URL` | yes | Redis |
-| `NEXT_PUBLIC_API_BASE_URL` | no | Browser API origin (only public frontend var) |
+| `NEXT_PUBLIC_API_BASE_URL` | no | Browser API origin |
+| `NEXT_PUBLIC_SITE_URL` | no | Canonical public origin for SEO (canonicals, sitemap, OG, JSON-LD). Build-time. Falls back to the API origin |
 
 ## Production-strict
 

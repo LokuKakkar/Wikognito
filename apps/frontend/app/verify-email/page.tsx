@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { VerifyEmailPage } from "@/components/VerifyEmailPage";
+
+export const metadata: Metadata = {
+  title: "Account",
+  robots: { index: false, follow: false },
+};
 
 export default function VerifyEmailRoute() {
   return (

@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
   // Force-inline into the client bundle (avoids empty-string process.env polyfill).
   env: {
     NEXT_PUBLIC_API_BASE_URL: apiBase,
+    NEXT_PUBLIC_SITE_URL: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, ""),
     NEXT_PUBLIC_ILLUSTRATIONS_PACK: process.env.NEXT_PUBLIC_ILLUSTRATIONS_PACK || "",
   },
   transpilePackages: ["@redactle/shared", "@redactle/puzzle-engine"],

@@ -3489,3 +3489,48 @@ h2 {
   display: inline-flex;
   gap: 0.35rem;
 }
+
+/* SEO: footer and static content pages */
+.site-footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+.site-footer a,
+.seo-content a {
+  color: inherit;
+  text-decoration: underline;
+}
+.seo-content {
+  line-height: 1.65;
+}
+.seo-content h2 {
+  margin-top: 2rem;
+}
+.seo-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.seo-content th,
+.seo-content td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.seo-breadcrumb {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
