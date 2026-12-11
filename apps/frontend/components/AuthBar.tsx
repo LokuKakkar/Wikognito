@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import {
   BookOpen,
   CalendarCheck,
+  CircleHelp,
   ChartColumn,
   FolderOpen,
   Library,
@@ -26,6 +27,7 @@ const PUBLIC_LINKS: ReadonlyArray<{ href: string; label: string; icon: LucideIco
   { href: "/", label: "Play", icon: BookOpen },
   { href: "/dossiers", label: "Dossiers", icon: FolderOpen },
   { href: "/archive", label: "Archive", icon: Library },
+  { href: "/how-to-play", label: "How to play", icon: CircleHelp },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/stats", label: "Stats", icon: ChartColumn },
   { href: "/profile", label: "Profile", icon: User },

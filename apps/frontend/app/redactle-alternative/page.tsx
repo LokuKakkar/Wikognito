@@ -7,6 +7,11 @@ export default function RedactleAlternativeRoute() {
   return (
     <StaticPage path="/redactle-alternative" title="Redactle Alternative: Wikognito">
       <p>
+        Wikognito is a free daily detective word game for the browser: each day a Wikipedia article is redacted and
+        you guess words to uncover it and name the article. It is a good fit if you like Wordle-style daily puzzles
+        and Redactle-style guessing games.
+      </p>
+      <p>
         Redactle popularised the idea of guessing words to uncover a redacted Wikipedia article. Wikognito is a
         separate game in the same family with its own puzzles and features. This page describes Wikognito; we are
         not affiliated with Redactle.
