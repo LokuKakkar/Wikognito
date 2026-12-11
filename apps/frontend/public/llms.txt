@@ -1,0 +1,18 @@
+# Wikognito
+
+> Wikognito is a free daily detective word game. Each day a Wikipedia article is redacted; players guess words to uncover it and work out the article's title. It is a Redactle-style game with an archive of past cases, themed dossiers, difficulty settings and a leaderboard. Playable in any web browser, no download, accounts optional.
+
+Wikognito is independent and not affiliated with Wikipedia or Redactle. Puzzle text is derived from Wikipedia (CC BY-SA).
+
+## Key pages
+- [Play today's case](https://wikognito.duckdns.org/): the daily puzzle
+- [How to play](https://wikognito.duckdns.org/how-to-play): rules, word forms, difficulty, tips
+- [FAQ](https://wikognito.duckdns.org/faq): spoilers, accounts, streaks, how articles are chosen
+- [Archive](https://wikognito.duckdns.org/archive): past cases
+- [Dossiers](https://wikognito.duckdns.org/dossiers): themed puzzle sets
+- [Redactle alternative](https://wikognito.duckdns.org/redactle-alternative): what Wikognito offers
+- [About](https://wikognito.duckdns.org/about)
+- [Wikipedia attribution](https://wikognito.duckdns.org/wikipedia-attribution)
+
+## Optional
+- [Source code](https://github.com/LokuKakkar/Wikognito)
